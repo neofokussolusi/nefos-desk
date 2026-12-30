@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NefosDesk.App/NefosDesk.App.csproj" />
+    <Project Path="src/NefosDesk.Core/NefosDesk.Core.csproj" />
+  </Folder>
+</Solution>

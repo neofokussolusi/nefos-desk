@@ -1,0 +1,25 @@
+<Window x:Class="NefosDesk.App.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Login - Nefos Desk" Height="390" Width="420"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Border Padding="24">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="Nefos Desk" FontSize="24" FontWeight="Bold" Margin="0,0,0,4"/>
+            <TextBlock Text="Masuk ke akun kasir &amp; manajemen" Foreground="#666" Margin="0,0,0,20"/>
+
+            <TextBlock Text="Email" Margin="0,0,0,4"/>
+            <TextBox x:Name="TxtEmail" Height="34" Padding="8,4" Margin="0,0,0,12"/>
+
+            <TextBlock Text="Password" Margin="0,0,0,4"/>
+            <PasswordBox x:Name="TxtPassword" Height="34" Padding="8,4" Margin="0,0,0,12"/>
+
+            <TextBlock x:Name="LblCabang" Text="Pilih Cabang" Visibility="Collapsed" Margin="0,0,0,4"/>
+            <ComboBox x:Name="CmbCabang" Height="34" DisplayMemberPath="Nama" Visibility="Collapsed" Margin="0,0,0,14"/>
+
+            <TextBlock x:Name="TxtStatus" Foreground="#C62828" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+            <Button x:Name="BtnMasuk" Content="Masuk" Height="38" Click="BtnMasuk_Click"/>
+        </StackPanel>
+    </Border>
+</Window>
