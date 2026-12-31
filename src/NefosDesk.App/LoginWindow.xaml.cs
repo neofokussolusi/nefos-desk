@@ -7,6 +7,7 @@ public partial class LoginWindow : Window
 {
     private readonly SupabaseRpcClient _rpc;
     private LoginRpcResponse? _pendingLogin;
+    private bool _isPasswordVisible;
 
     public UserSession? Session { get; private set; }
 
@@ -33,7 +34,7 @@ public partial class LoginWindow : Window
         }
 
         var email = TxtEmail.Text.Trim();
-        var password = TxtPassword.Password;
+        var password = GetEnteredPassword();
 
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrEmpty(password))
         {
@@ -41,7 +42,7 @@ public partial class LoginWindow : Window
             return;
         }
 
-        BtnMasuk.IsEnabled = false;
+        SetLoadingState(true);
         try
         {
             var res = await _rpc.CallAsync<LoginRpcResponse>("login_akun", new
@@ -93,7 +94,62 @@ public partial class LoginWindow : Window
         }
         finally
         {
-            BtnMasuk.IsEnabled = true;
+            SetLoadingState(false);
+        }
+    }
+
+    private void BtnTogglePassword_Click(object sender, RoutedEventArgs e)
+    {
+        _isPasswordVisible = !_isPasswordVisible;
+
+        if (_isPasswordVisible)
+        {
+            TxtPasswordVisible.Text = TxtPassword.Password;
+            TxtPassword.Visibility = Visibility.Collapsed;
+            TxtPasswordVisible.Visibility = Visibility.Visible;
+
+            IconEyeOpen.Visibility = Visibility.Collapsed;
+            IconEyeClosed.Visibility = Visibility.Visible;
+            BtnTogglePassword.ToolTip = "Sembunyikan password";
+
+            TxtPasswordVisible.Focus();
+            TxtPasswordVisible.CaretIndex = TxtPasswordVisible.Text.Length;
+        }
+        else
+        {
+            TxtPassword.Password = TxtPasswordVisible.Text;
+            TxtPasswordVisible.Visibility = Visibility.Collapsed;
+            TxtPassword.Visibility = Visibility.Visible;
+
+            IconEyeOpen.Visibility = Visibility.Visible;
+            IconEyeClosed.Visibility = Visibility.Collapsed;
+            BtnTogglePassword.ToolTip = "Tampilkan password";
+
+            TxtPassword.Focus();
+        }
+    }
+
+    private string GetEnteredPassword()
+        => _isPasswordVisible ? TxtPasswordVisible.Text : TxtPassword.Password;
+
+    private void SetLoadingState(bool loading)
+    {
+        BtnMasuk.IsEnabled = !loading;
+        TxtEmail.IsEnabled = !loading;
+        TxtPassword.IsEnabled = !loading;
+        TxtPasswordVisible.IsEnabled = !loading;
+        BtnTogglePassword.IsEnabled = !loading;
+        PrgLoading.Visibility = loading ? Visibility.Visible : Visibility.Collapsed;
+
+        if (loading)
+        {
+            BtnMasuk.Content = "Memverifikasi...";
+        }
+        else
+        {
+            BtnMasuk.Content = _pendingLogin is not null && CmbCabang.Visibility == Visibility.Visible
+                ? "Lanjutkan ke Aplikasi"
+                : "Masuk";
         }
     }
 
