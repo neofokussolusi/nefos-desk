@@ -27,6 +27,14 @@ public sealed class LoginRpcResponse
     [JsonPropertyName("cabang_diizinkan")] public List<CabangDto>? CabangDiizinkan { get; set; }
 }
 
+public sealed class RegisterRpcResponse
+{
+    [JsonPropertyName("status")] public string Status { get; set; } = string.Empty;
+    [JsonPropertyName("message")] public string? Message { get; set; }
+    [JsonPropertyName("kodePerusahaan")] public string? KodePerusahaan { get; set; }
+    [JsonPropertyName("kodePengguna")] public string? KodePengguna { get; set; }
+}
+
 public sealed class UserSession
 {
     public required string KodePengguna { get; init; }

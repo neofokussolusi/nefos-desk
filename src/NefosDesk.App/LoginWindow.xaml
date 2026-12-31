@@ -153,6 +153,25 @@
                                  Height="3"
                                  Visibility="Collapsed"
                                  Margin="0,12,0,0" />
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Margin="0,18,0,0">
+                        <TextBlock Text="Belum punya akun?"
+                                   Foreground="#64748B"
+                                   FontSize="12.5"
+                                   VerticalAlignment="Center" />
+                        <Button x:Name="BtnBukaRegister"
+                                Content="Daftar di sini"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Foreground="#0284C7"
+                                FontWeight="SemiBold"
+                                FontSize="12.5"
+                                Padding="4,0,0,0"
+                                Cursor="Hand"
+                                Click="BtnBukaRegister_Click" />
+                    </StackPanel>
                 </StackPanel>
             </Border>
         </Grid>

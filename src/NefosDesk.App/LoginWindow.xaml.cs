@@ -17,6 +17,20 @@ public partial class LoginWindow : Window
         _rpc = rpc;
     }
 
+    private void BtnBukaRegister_Click(object sender, RoutedEventArgs e)
+    {
+        var registerWin = new RegisterWindow(_rpc)
+        {
+            Owner = this
+        };
+
+        if (registerWin.ShowDialog() == true && !string.IsNullOrWhiteSpace(registerWin.RegisteredEmail))
+        {
+            TxtEmail.Text = registerWin.RegisteredEmail;
+            TxtPassword.Focus();
+        }
+    }
+
     private async void BtnMasuk_Click(object sender, RoutedEventArgs e)
     {
         TxtStatus.Text = "";
